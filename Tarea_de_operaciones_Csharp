@@ -1,0 +1,45 @@
+using System;
+					
+public class Program
+{
+	public static void Main()
+	{
+            // Pedir el primer número.
+            Console.Write("Ingrese el primer número: ");
+            string entradaUno = Console.ReadLine();
+            decimal numero1 = decimal.Parse(entradaUno);
+
+            // Pedir el segundo número.
+            Console.Write("Ingrese el segundo número: ");
+            string entradaDos = Console.ReadLine();
+            decimal numero2 = decimal.Parse(entradaDos);
+
+            // Calcular y mostrar el resultado sumando 2 números.
+            decimal resultado_suma = numero1 + numero2;
+            Console.WriteLine($"La suma de tus números es: {resultado_suma}");
+
+		    // Calcular y mostrar el resultado restando 2 números.
+            decimal resultado_resta = numero1 - numero2;
+            Console.WriteLine($"La resta de tus números es: {resultado_resta}");
+
+			// Calcular y mostrar el resultado multiplicando 2 números.
+            decimal resultado_multiplicacion = numero1 * numero2;
+            Console.WriteLine($"La multiplicación de tus números es: {resultado_multiplicacion}");
+		
+		    // Calcular y mostrar el resultado dividiendo 2 números.
+            decimal resultado_division = numero1 / numero2;
+            Console.WriteLine($"La división de tus números es: {resultado_division}");
+
+		    // Sumamos los números y convertimos el resultado a double para poder usar Math.Sqrt
+            double suma = (double)(numero1 + numero2);
+            // Calculamos la raíz cuadrada.
+            double resultado_raiz_cuadrada_D = Math.Sqrt(suma);
+            // Convertimos el double de vuelta a decimal.
+            decimal resultado_raiz_cuadrada = (decimal)resultado_raiz_cuadrada_D;
+		    // Mostrar el resultado
+            Console.WriteLine($"La raíz cuadrada de tus números es: {resultado_raiz_cuadrada}");
+		
+            // Mantener la consola abierta.
+            Console.ReadLine();
+	}
+}
