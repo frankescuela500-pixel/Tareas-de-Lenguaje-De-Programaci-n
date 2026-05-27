@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+
+namespace ControlCalificaciones
+{
+    class Program
+    {
+        // Estructura para almacenar los datos de cada estudiante
+        struct Estudiante
+        {
+            public string Nombre { get; set; }
+            public string Apellido { get; set; }
+            public double Nota1 { get; set; }
+            public double Nota2 { get; set; }
+            public double Nota3 { get; set; }
+            public double Nota4 { get; set; }
+            public double Promedio { get; set; }
+            public char Literal { get; set; }
+        }
+
+        static void Main(string[] args)
+        {
+            List<Estudiante> listaEstudiantes = new List<Estudiante>();
+            string continuar = "s";
+
+            Console.WriteLine("=== Registro de Calificaciones - Colegio Dios es bueno ===");
+
+            // Bucle para la captura de datos
+            while (continuar.ToLower() == "s")
+            {
+                Estudiante est = new Estudiante();
+
+                Console.Write("\nIngrese el nombre del estudiante: ");
+                est.Nombre = Console.ReadLine();
+
+                Console.Write("Ingrese el apellido del estudiante: ");
+                est.Apellido = Console.ReadLine();
+
+                // Captura de notas con validación simple
+                est.Nota1 = LeerNota("Nota 1: ");
+                est.Nota2 = LeerNota("Nota 2: ");
+                est.Nota3 = LeerNota("Nota 3: ");
+                est.Nota4 = LeerNota("Nota 4: ");
+
+                // Calcular Promedio
+                est.Promedio = (est.Nota1 + est.Nota2 + est.Nota3 + est.Nota4) / 4.0;
+
+                // Determinar Literal según la escala solicitada
+                est.Literal = ObtenerLiteral(est.Promedio);
+
+                listaEstudiantes.Add(est);
+
+                Console.Write("\n¿Desea agregar otro estudiante? (s/n): ");
+                continuar = Console.ReadLine();
+            }
+
+            // Mostrar el reporte final en pantalla
+            MostrarReporte(listaEstudiantes);
+        }
+
+        // Función para validar que las notas sean números válidos
+        static double LeerNota(string mensaje)
+        {
+            double nota;
+            while (true)
+            {
+                Console.Write(mensaje);
+                if (double.TryParse(Console.ReadLine(), out nota) && nota >= 0 && nota <= 100)
+                {
+                    return nota;
+                }
+                Console.WriteLine("Por favor, ingrese una nota válida entre 0 y 100.");
+            }
+        }
+
+        // Lógica para asignar el literal basándose en el promedio
+        static char ObtenerLiteral(double promedio)
+        {
+            // Ajustado estrictamente a las condiciones del ejercicio
+            if (promedio >= 90) return 'A';
+            if (promedio >= 80) return 'B';
+            if (promedio >= 70) return 'C';
+            return 'F'; // El ejercicio indica que 60 es 'F' (reprobado)
+        }
+
+        // Función para imprimir la tabla con formato directo
+        static void MostrarReporte(List<Estudiante> estudiantes)
+        {
+            Console.Clear();
+            Console.WriteLine("Colegio Dios es bueno.");
+            Console.WriteLine("Calificaciones del cuatrimestre");
+            Console.WriteLine("=========================================================================");
+            Console.WriteLine("{0,-10} | {1,-10} | {2,-5} | {3,-5} | {4,-5} | {5,-5} | {6,-8} | {7,-7}", 
+                "Nombre", "Apellido", "Nota1", "Nota2", "Nota3", "Nota4", "Promedio", "Literal");
+            Console.WriteLine("=========================================================================");
+
+            foreach (var est in estudiantes)
+            {
+                Console.WriteLine("{0,-10} | {1,-10} | {2,-5} | {3,-5} | {4,-5} | {5,-5} | {6,-8:F1} | {7,-7}", 
+                    est.Nombre, est.Apellido, est.Nota1, est.Nota2, est.Nota3, est.Nota4, est.Promedio, est.Literal);
+            }
+            Console.WriteLine("=========================================================================");
+            Console.ReadLine();
+        }
+    }
+}
